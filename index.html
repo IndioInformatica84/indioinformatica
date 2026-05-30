@@ -1,0 +1,2219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5845970692343669"
+     crossorigin="anonymous"></script>
+    <link rel="icon" href="logo.png" type="image/x-icon">
+    <link rel="shortcut icon" href="logo.png" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÍNDIO INFORMÁTICA</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            emailjs.init("AQzIfT4uR7ku98N4x");
+        })();
+    </script>
+
+    <style>
+        /*
+          ÍNDIO INFORMÁTICA BRASIL - STYLE.CSS
+        */
+
+        /* ========================================= */
+/* EFEITO DE LINHAS DE ENERGIA (NOVO) */
+/* ========================================= */
+
+.energy-lines-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 2; /* Fica acima do fundo escuro, mas abaixo do texto (que é z-index 3) */
+    pointer-events: none;
+}
+
+.energy-line {
+    position: absolute;
+    background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+    box-shadow: 0 0 10px var(--color-primary);
+    opacity: 0;
+    border-radius: 50%;
+}
+
+/* Linhas Horizontais */
+.line-h {
+    height: 3px;
+    width: 150px; /* Tamanho do feixe */
+    left: -150px;
+    animation: shoot-right linear infinite;
+}
+
+/* Linhas Verticais */
+.line-v {
+    width: 3px;
+    height: 150px;
+    top: -150px;
+    background: linear-gradient(180deg, transparent, var(--color-secondary), transparent);
+    box-shadow: 0 0 10px var(--color-secondary);
+    animation: shoot-down linear infinite;
+}
+
+/* Animações */
+@keyframes shoot-right {
+    0% { left: -150px; opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { left: 110%; opacity: 0; }
+}
+
+@keyframes shoot-down {
+    0% { top: -150px; opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { top: 110%; opacity: 0; }
+}
+
+/* Configurações Individuais (Velocidade e Posição aleatória) */
+.el-1 { top: 15%; animation-duration: 3s; animation-delay: 0s; }
+.el-2 { top: 45%; animation-duration: 5s; animation-delay: 1s; }
+.el-3 { top: 75%; animation-duration: 2.5s; animation-delay: 2s; }
+.el-4 { top: 90%; animation-duration: 4s; animation-delay: 0.5s; }
+
+.el-5 { left: 10%; animation-duration: 3.5s; animation-delay: 0s; }
+.el-6 { left: 30%; animation-duration: 2s; animation-delay: 1.5s; }
+.el-7 { left: 70%; animation-duration: 4.5s; animation-delay: 0.5s; }
+.el-8 { left: 90%; animation-duration: 3s; animation-delay: 2.5s; }
+
+/* Adicionar um brilho extra aleatório */
+.energy-line:nth-child(even) {
+    filter: hue-rotate(45deg); /* Varia um pouco a cor para o ciano */
+}
+
+        /* ========================================= */
+        /* 1. Variáveis CSS */
+        /* ========================================= */
+        :root {
+            /* Cores */
+            --color-primary: #00e676; /* Verde Neon Vibrante */
+            --color-secondary: #00b0ff; /* Azul Ciano */
+            --color-tertiary: #00ffff; /* Azul Ciano Neon para detalhes/destaques */
+            --color-dark-bg: #0a0a1a; /* Fundo mais escuro, quase preto */
+            --color-medium-bg: #1c1c30; /* Fundo para cards/elementos */
+            --color-light-text: #e0e0e0; /* Texto Claro Padrão */
+            --color-dark-text: #0d0d1a; /* Texto Escuro (para botões, por exemplo) */
+            --color-border-dark: #3a3a5a; /* Borda para inputs/elementos */
+
+            /* Fontes */
+            --font-heading: 'Orbitron', sans-serif; /* Fonte para títulos com estilo digital */
+            --font-body: 'Roboto', sans-serif; /* Fonte para texto principal */
+            --font-cursive: 'Great Vibes', cursive; /* Fonte Cursiva */
+
+            /* Transições */
+            --transition-speed: 0.4s ease-in-out;
+
+            /* Sombras/Efeitos */
+            --shadow-neon-primary: 0 0 15px rgba(0, 230, 118, 0.7);
+            --shadow-neon-secondary: 0 0 20px rgba(0, 176, 255, 0.7);
+            --shadow-card: 0 8px 25px rgba(0, 0, 0, 0.6);
+            --border-gradient: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+            --border-gradient-alt: linear-gradient(90deg, var(--color-secondary), var(--color-tertiary));
+        }
+
+        /* ========================================= */
+        /* 2. Reset Básico & Estilos Globais */
+        /* ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-dark-bg);
+            color: var(--color-light-text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Títulos */
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            color: var(--color-primary);
+            text-shadow: var(--shadow-neon-primary);
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: 4.2em;
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-size: 3.2em;
+            text-align: center;
+            margin-bottom: 70px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--border-gradient);
+            border-radius: 5px;
+            box-shadow: var(--shadow-neon-primary);
+        }
+
+        h3 {
+            font-size: 1.8em;
+            text-shadow: none;
+            color: var(--color-secondary);
+        }
+
+        /* Links */
+        a {
+            color: var(--color-secondary);
+            text-decoration: none;
+            transition: color var(--transition-speed);
+        }
+
+        a:hover {
+            color: var(--color-primary);
+            text-shadow: 0 0 5px var(--color-primary);
+        }
+
+        /* Botões */
+        .btn {
+            display: inline-block;
+            padding: 16px 35px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: all var(--transition-speed);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            isolation: isolate;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300%;
+            height: 300%;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            transition: all 0.7s ease-in-out;
+            transform: translate(-50%, -50%) scale(0);
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: var(--color-dark-text);
+            box-shadow: var(--shadow-neon-primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-secondary);
+            color: white;
+            box-shadow: var(--shadow-neon-secondary);
+            transform: translateY(-5px);
+        }
+
+        /* ========================================= */
+        /* 3. Animações Keyframes */
+        /* ========================================= */
+        @keyframes thunder-flash-anim {
+            0% { opacity: 0; }
+            5% { opacity: 0.9; }
+            10% { opacity: 0.1; }
+            15% { opacity: 0.7; }
+            20% { opacity: 0; }
+            100% { opacity: 0; }
+        }
+
+        @keyframes text-lightning-flash {
+            0% {
+                text-shadow: var(--shadow-neon-primary);
+                color: var(--color-primary);
+            }
+            5% {
+                text-shadow: 0 0 50px var(--color-tertiary), 0 0 100px var(--color-tertiary), 0 0 150px var(--color-tertiary);
+                color: white;
+            }
+            10% {
+                text-shadow: var(--shadow-neon-primary);
+                color: var(--color-primary);
+            }
+            15% {
+                text-shadow: 0 0 30px var(--color-tertiary), 0 0 60px var(--color-tertiary);
+                color: white;
+            }
+            20% {
+                text-shadow: var(--shadow-neon-primary);
+                color: var(--color-primary);
+            }
+            100% {
+                text-shadow: var(--shadow-neon-primary);
+                color: var(--color-primary);
+            }
+        }
+
+        .hero-section.thunder-active {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-section.thunder-active::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.9);
+            opacity: 0;
+            z-index: 999;
+            pointer-events: none;
+            animation: thunder-flash-anim 0.5s ease-out forwards;
+        }
+
+        .hero-section.thunder-active .glitch {
+            animation: text-lightning-flash 0.5s ease-out forwards;
+        }
+
+        .hero-section.thunder-active .elegant-cursive {
+            animation: text-lightning-flash 0.5s ease-out forwards;
+        }
+
+        @keyframes glitch-anim-1 {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        @keyframes glitch-anim-2 {
+            0% { transform: translate(0); }
+            20% { transform: translate(2px, -2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(-2px, 2px); }
+            100% { transform: translate(0); }
+        }
+
+        @keyframes carouselScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .fade-in-up, .fade-in-bottom, .fade-in-left, .fade-in-right {
+            opacity: 0;
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in-up { transform: translateY(50px); }
+        .fade-in-bottom { transform: translateY(-50px); }
+        .fade-in-left { transform: translateX(-50px); }
+        .fade-in-right { transform: translateX(50px); }
+
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+        .delay-4 { transition-delay: 0.4s; }
+        .delay-5 { transition-delay: 0.5s; }
+
+
+        /* ========================================= */
+        /* 4. Header */
+        /* ========================================= */
+        .header {
+            background-color: rgba(10, 10, 26, 0.95);
+            padding: 18px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            border-bottom: 1px solid var(--color-primary);
+            transition: top var(--transition-speed), opacity var(--transition-speed);
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            color: var(--color-primary);
+            font-size: 2.2em;
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-shadow: var(--shadow-neon-primary);
+            transition: all var(--transition-speed);
+        }
+
+        .logo:hover {
+            color: var(--color-secondary);
+            text-shadow: var(--shadow-neon-secondary);
+        }
+
+        .nav-menu ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        .nav-menu ul li {
+            margin-left: 40px;
+        }
+
+        .nav-menu ul li a {
+            color: var(--color-light-text);
+            font-weight: 500;
+            font-size: 1.1em;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-menu ul li a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 3px;
+            background: var(--border-gradient);
+            transition: width var(--transition-speed);
+        }
+
+        .nav-menu ul li a:hover::after {
+            width: 100%;
+            box-shadow: 0 0 8px var(--color-primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--color-primary);
+            font-size: 2.5em;
+            cursor: pointer;
+            padding: 5px;
+            transition: transform var(--transition-speed);
+        }
+
+        .menu-toggle:hover {
+            transform: rotate(90deg);
+        }
+
+        /* ========================================= */
+        /* 5. Seções Principais */
+        /* ========================================= */
+
+        /* --- Hero Section --- */
+        .hero-section {
+            background: linear-gradient(rgba(10, 10, 26, 0.85), rgba(10, 10, 26, 0.85)), url('../img/digital-bg.jpg') no-repeat center center/cover;
+            background-blend-mode: overlay;
+            position: relative;
+            padding: 200px 0;
+            text-align: center;
+            color: white;
+            min-height: 100vh;
+            margin-top: -80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: inset 0 60px 50px -20px var(--color-dark-bg);
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(0, 255, 200, 0.05) 1px, rgba(0, 255, 200, 0.05) 2px),
+                repeating-linear-gradient(90deg, transparent, transparent 1px, rgba(0, 255, 200, 0.05) 1px, rgba(0, 255, 200, 0.05) 2px);
+            background-size: 30px 30px;
+            opacity: 0.1;
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 3;
+        }
+
+        .hero-content h1 {
+            font-size: 4.8em;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            text-shadow: var(--shadow-neon-primary);
+            position: relative;
+            display: inline-block;
+            line-height: 1;
+        }
+
+        /* --- Novo Estilo do Título com Bordas Animadas --- */
+.hero-content h1 {
+    font-size: 4.8em;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+    position: relative;
+    display: inline-block;
+    line-height: 1;
+    /* Faz o interior da letra ficar transparente ou escuro e destaca a borda */
+    color: transparent; 
+    -webkit-text-stroke: 1.5px var(--color-primary);
+    text-shadow: 0 0 10px rgba(0, 230, 118, 0.5);
+    animation: border-glow 3s infinite alternate;
+}
+
+.glitch {
+    position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* REMOVIDO: background: var(--color-dark-bg); */
+    background: transparent; /* Remove a tarja preta */
+    overflow: hidden;
+    clip: rect(0, 900px, 0, 0);
+}
+
+.glitch::before {
+    left: 2px;
+    -webkit-text-stroke: 1px var(--color-secondary);
+    animation: glitch-anim-1 2.5s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+    left: -2px;
+    -webkit-text-stroke: 1px var(--color-tertiary);
+    animation: glitch-anim-2 2.5s infinite linear alternate-reverse;
+}
+
+/* Animação das bordas (brilho pulsante) */
+@keyframes border-glow {
+    0% {
+        -webkit-text-stroke: 1.5px var(--color-primary);
+        filter: drop-shadow(0 0 2px var(--color-primary));
+    }
+    50% {
+        -webkit-text-stroke: 1.5px var(--color-tertiary);
+        filter: drop-shadow(0 0 15px var(--color-tertiary));
+    }
+    100% {
+        -webkit-text-stroke: 1.5px var(--color-secondary);
+        filter: drop-shadow(0 0 5px var(--color-secondary));
+    }
+}
+        
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--color-dark-bg);
+            overflow: hidden;
+            text-shadow: 0 0 10px var(--color-tertiary);
+        }
+        .glitch::before {
+            left: 2px;
+            text-shadow: 0 0 10px var(--color-primary);
+            animation: glitch-anim-1 2.5s infinite linear alternate-reverse;
+        }
+        .glitch::after {
+            left: -2px;
+            text-shadow: 0 0 10px var(--color-secondary);
+            animation: glitch-anim-2 2.5s infinite linear alternate-reverse;
+        }
+
+        .elegant-cursive {
+            font-family: var(--font-cursive);
+            font-size: 2.5em !important;
+            font-weight: 400;
+            color: var(--color-tertiary);
+            text-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
+            margin-top: -20px;
+            margin-bottom: 50px !important;
+        }
+
+        .hero-content p {
+            font-size: 1.6em;
+            margin-bottom: 50px;
+            color: var(--color-secondary);
+            text-shadow: 0 0 8px rgba(0, 176, 255, 0.4);
+        }
+
+        /* --- Services Section --- */
+        .services-section {
+            padding: 100px 0;
+            background-color: var(--color-dark-bg);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .service-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background-color: var(--color-medium-bg);
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-card);
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed), border-color var(--transition-speed);
+            border-left: 6px solid var(--color-primary);
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top left, rgba(0, 230, 118, 0.1), transparent 70%);
+            opacity: 0;
+            transition: opacity var(--transition-speed);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 230, 118, 0.4);
+            border-color: var(--color-secondary);
+        }
+
+        .card-icon {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            color: var(--color-primary);
+            text-shadow: 0 0 10px rgba(0, 230, 118, 0.8);
+            line-height: 1;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .card-icon .fa-desktop,
+        .card-icon .fa-clapperboard {
+            color: var(--color-primary);
+            text-shadow: 0 0 10px rgba(0, 230, 118, 0.8);
+        }
+
+
+        .service-card:hover .card-icon {
+            transform: rotateY(15deg) scale(1.1);
+        }
+
+        .service-card h3 {
+            margin-top: 15px;
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 10px;
+        }
+
+        .service-card h3::before {
+            content: '›';
+            position: absolute;
+            left: -5px;
+            color: var(--color-primary);
+            font-size: 1.5em;
+            line-height: 1;
+        }
+
+        .service-card p {
+            color: var(--color-light-text);
+            font-size: 1em;
+            line-height: 1.7;
+        }
+
+        .btn-adicionar-pedido {
+            width: 100%;
+            margin-top: auto;
+            padding: 12px 15px;
+            background-color: var(--color-secondary);
+            color: var(--color-light-text);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: all var(--transition-speed);
+            box-shadow: 0 0 5px var(--color-secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-adicionar-pedido:hover {
+            background-color: var(--color-tertiary);
+            color: var(--color-dark-bg);
+            box-shadow: 0 0 10px var(--color-tertiary);
+            transform: translateY(-2px);
+        }
+
+        .btn-adicionar-pedido.service-added {
+            background-color: var(--color-primary);
+            color: var(--color-dark-bg);
+            pointer-events: none;
+            cursor: default;
+            box-shadow: var(--shadow-neon-primary);
+            padding-left: 35px;
+            transform: none;
+        }
+
+        .btn-adicionar-pedido.service-added::before {
+            content: "\f00c";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.1em;
+            color: var(--color-dark-bg);
+        }
+
+
+        /* --- Visitors Carousel Section --- */
+        .visitors-section {
+            padding: 100px 0;
+            background-color: #0d0d1a;
+        }
+
+        .carousel-container {
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .carousel-track {
+            display: flex;
+            animation: carouselScroll 20s linear infinite;
+            width: max-content;
+        }
+
+        .carousel-card {
+            background-color: var(--color-medium-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-card);
+            text-align: center;
+            min-width: 280px;
+            flex-shrink: 0;
+            margin: 0 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 2px solid var(--color-primary);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .carousel-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-neon-secondary);
+        }
+
+        .carousel-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            border: 3px solid var(--color-secondary);
+            object-fit: cover;
+        }
+
+        .carousel-card h4 {
+            color: var(--color-tertiary);
+            font-family: var(--font-heading);
+            font-size: 1.2em;
+            margin-bottom: 5px;
+        }
+
+        .carousel-card p {
+            color: var(--color-light-text);
+            font-size: 0.9em;
+            margin-bottom: 0;
+        }
+
+
+        /* --- About Section --- */
+        .about-section {
+            padding: 100px 0;
+            background-color: #0d0d1a;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-top: 1px dashed rgba(0, 230, 118, 0.2);
+            border-bottom: 1px dashed rgba(0, 230, 118, 0.2);
+        }
+
+        .about-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle, rgba(0, 230, 118, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.2;
+            z-index: 1;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: justify;
+            line-height: 1.9;
+            font-size: 1.15em;
+            color: var(--color-light-text);
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-content p {
+            margin-bottom: 25px;
+            background-color: rgba(28, 28, 48, 0.7);
+            padding: 15px 25px;
+            border-radius: 8px;
+            border-left: 3px solid var(--color-secondary);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        .about-content p:last-child {
+            margin-bottom: 0;
+        }
+
+
+        /* --- Contact Section --- */
+        .contact-section {
+            padding: 100px 0;
+            background-color: var(--color-dark-bg);
+            text-align: center;
+        }
+
+        .contact-intro {
+            font-size: 1.3em;
+            margin-bottom: 50px;
+            color: var(--color-secondary);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 50px;
+            text-align: left;
+            justify-content: center;
+        }
+
+        .contact-info, .contact-form {
+            background-color: var(--color-medium-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid rgba(0, 230, 118, 0.2);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            transition: transform var(--transition-speed);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .contact-info:hover, .contact-form:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 176, 255, 0.4);
+        }
+
+        .contact-info::before, .contact-form::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(45deg,
+                rgba(0, 230, 118, 0.05),
+                rgba(0, 230, 118, 0.05) 10px,
+                transparent 10px,
+                transparent 20px);
+            z-index: -1;
+            opacity: 0.1;
+            transition: transform 0.5s ease;
+        }
+
+        .contact-info:hover::before, .contact-form:hover::before {
+            transform: rotate(5deg);
+        }
+
+
+        .contact-info h3, .contact-form h3 {
+            text-shadow: none;
+            margin-bottom: 25px;
+            color: var(--color-tertiary);
+            border-bottom: 2px solid var(--color-tertiary);
+            padding-bottom: 10px;
+        }
+
+        .contact-info p {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1em;
+            color: var(--color-light-text);
+        }
+
+        .contact-info p i {
+            color: var(--color-primary);
+            font-size: 1.2em;
+            width: 20px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--color-secondary);
+            font-weight: 500;
+            font-size: 1.05em;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: #0a0a1a;
+            border: 1px solid var(--color-border-dark);
+            border-radius: 8px;
+            color: var(--color-light-text);
+            font-family: var(--font-body);
+            font-size: 1em;
+            transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group input[type="email"]:focus,
+        .form-group textarea:focus {
+            border-color: var(--color-primary);
+            outline: none;
+            box-shadow: 0 0 12px rgba(0, 230, 118, 0.6);
+        }
+
+        .contact-form .btn {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.1em;
+        }
+
+        /* ========================================= */
+        /* 6. Footer (Rodapé) */
+        /* ========================================= */
+        .footer {
+            background-color: #050510;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 3px solid var(--color-tertiary);
+            color: var(--color-light-text);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(0deg, rgba(255,255,255,0.05), rgba(255,255,255,0.05) 1px, transparent 1px, transparent 3px);
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .footer .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer p {
+            margin: 0;
+            font-size: 0.95em;
+            letter-spacing: 0.5px;
+            color: rgba(224, 224, 224, 0.8);
+        }
+
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin: 0 15px;
+            transform: scale(1);
+        }
+
+        .social-links a i {
+            font-size: 2.2em;
+            color: var(--color-primary);
+            transition: color var(--transition-speed), transform var(--transition-speed);
+        }
+
+        .social-links a:hover i {
+            color: var(--color-secondary);
+            transform: scale(1.2) translateY(-5px);
+        }
+
+        /* ========================================= */
+        /* 7. Componentes Especiais */
+        /* ========================================= */
+
+        /* --- Botão de Controle de Áudio Flutuante --- */
+        .audio-control-btn {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            z-index: 1000;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--color-tertiary);
+            color: var(--color-dark-bg);
+            border: none;
+            font-size: 1.8em;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 255, 255, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Efeito adicional quando o áudio está tocando */
+        .audio-control-btn.playing {
+            border: 3px solid var(--color-primary);
+            box-shadow: 0 0 20px var(--color-primary);
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { box-shadow: 0 0 10px var(--color-primary); }
+            to { box-shadow: 0 0 30px var(--color-secondary); }
+        }
+
+        .audio-control-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 20px rgba(0, 255, 255, 0.8);
+        }
+
+        .audio-control-btn i {
+            line-height: 1;
+        }
+
+        /* --- Seções de Apoio (Apoiadores e Grupos) --- */
+        .apoiadores-section {
+            padding: 100px 0;
+            background-color: var(--color-dark-bg);
+        }
+
+        .apoiadores-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            justify-items: center;
+            align-items: center;
+            margin-top: 50px;
+        }
+
+        .apoiador-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background-color: var(--color-medium-bg);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid var(--color-primary);
+            max-width: 350px;
+        }
+
+        .apoiador-item:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-neon-primary);
+        }
+
+        .apoiador-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            object-fit: cover;
+            border: 3px solid var(--color-secondary);
+            transition: transform 0.3s ease;
+        }
+
+        .apoiador-item:hover .apoiador-img {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        .apoiador-text h3 {
+            margin-bottom: 5px;
+            color: var(--color-secondary);
+        }
+
+        .apoiador-text .subtitle {
+            color: var(--color-light-text);
+            font-style: italic;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .apoiador-text a {
+            color: var(--color-tertiary);
+            font-weight: 700;
+            text-shadow: 0 0 5px var(--color-tertiary);
+        }
+
+        /* --- Caixa de Texto Pequena Centralizada --- */
+        .small-text-section {
+            padding: 30px 0;
+            background-color: var(--color-medium-bg);
+            text-align: center;
+        }
+
+        .small-text-box {
+            background-color: rgba(0, 0, 0, 0.5);
+            color: var(--color-secondary);
+            padding: 15px;
+            border-radius: 8px;
+            max-width: 450px;
+            margin: 0 auto;
+            font-size: 1em;
+            box-shadow: var(--shadow-neon-secondary);
+            border: 2px solid var(--color-secondary);
+        }
+
+        .small-text-box p {
+            margin: 0;
+        }
+
+
+        /* ========================================= */
+        /* 8. Responsividade (Media Queries) */
+        /* ========================================= */
+
+        @media (max-width: 992px) {
+            h1 { font-size: 3.5em; }
+            h2 { font-size: 2.8em; margin-bottom: 50px;}
+            .hero-content p { font-size: 1.3em; }
+
+            .elegant-cursive { font-size: 2em !important; }
+
+            .header .nav-menu {
+                margin-left: 0;
+            }
+            .nav-menu ul li {
+                margin-left: 25px;
+            }
+
+            .audio-control-btn {
+                top: 15px;
+                left: 15px;
+                width: 55px;
+                height: 55px;
+                font-size: 1.6em;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header .nav-menu {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                background-color: rgba(10, 10, 26, 0.98);
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.6);
+                padding: 25px 0;
+                border-top: 1px solid var(--color-medium-bg);
+            }
+
+            .header .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu ul li {
+                margin: 18px 0;
+                text-align: center;
+            }
+
+            .nav-menu ul li a {
+                font-size: 1.2em;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero-section {
+                padding: 150px 0 100px;
+            }
+            h1 {
+                font-size: 2.8em;
+                letter-spacing: 0.5px;
+            }
+            h2 { font-size: 2.3em; margin-bottom: 40px; }
+
+            .elegant-cursive { font-size: 1.5em !important; margin-bottom: 40px !important; }
+
+            .hero-content p {
+                font-size: 1.1em;
+                line-height: 1.5;
+            }
+
+            .services-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-card, .contact-info, .contact-form {
+                margin: 0 auto;
+                max-width: 90%;
+                padding: 25px;
+            }
+
+            .about-content {
+                font-size: 1em;
+            }
+
+            .small-text-section {
+                padding: 20px 0;
+            }
+            .small-text-box {
+                max-width: 80%;
+                font-size: 0.9em;
+                padding: 12px;
+            }
+
+            .form-group input[type="text"],
+            .form-group input[type="email"],
+            .form-group textarea {
+                padding: 10px;
+                font-size: 0.95em;
+            }
+
+            .contact-form .btn {
+                padding: 14px;
+                font-size: 1em;
+            }
+
+            .carousel-track {
+                animation-duration: 30s;
+            }
+
+            .apoiadores-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .audio-control-btn {
+                top: 15px;
+                left: 15px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.5em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.6em;
+                letter-spacing: 1px;
+            }
+            h1 {
+                font-size: 2.2em;
+                letter-spacing: 0px;
+                line-height: 1.2;
+            }
+            h2 { font-size: 1.8em; margin-bottom: 30px;}
+
+            .elegant-cursive { font-size: 1.2em !important; margin-bottom: 30px !important; }
+
+            .hero-content p {
+                font-size: 0.9em;
+                margin-bottom: 30px;
+            }
+            .hero-content {
+                padding: 0 15px;
+            }
+            .btn {
+                padding: 14px 28px;
+                font-size: 0.9em;
+            }
+            .contact-intro { font-size: 1.1em; margin-bottom: 30px;}
+            .contact-info p { font-size: 0.9em; }
+            .form-group input, .form-group textarea {
+                padding: 10px;
+                font-size: 0.9em;
+            }
+            .contact-form .btn {
+                padding: 14px;
+                font-size: 1em;
+            }
+        }
+
+            /* Estilos do Modal de Sucesso */
+.modal-overlay {
+    display: none; /* Escondido por padrão */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 10, 26, 0.95);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(10px);
+}
+
+.modal-content {
+    background: var(--color-medium-bg);
+    padding: 40px;
+    border-radius: 20px;
+    border: 2px solid var(--color-primary);
+    box-shadow: var(--shadow-neon-primary);
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    transform: scale(0.7);
+    opacity: 0;
+    animation: modalAppear 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes modalAppear {
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.success-icon {
+    font-size: 4em;
+    color: var(--color-primary);
+    margin-bottom: 20px;
+    text-shadow: var(--shadow-neon-primary);
+    animation: pulseIcon 2s infinite;
+}
+
+@keyframes pulseIcon {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.7; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.modal-content h2 {
+    font-size: 1.8em;
+    margin-bottom: 10px;
+    color: var(--color-primary);
+}
+
+.modal-content p {
+    color: var(--color-light-text);
+    margin-bottom: 5px;
+}
+
+.modal-content .highlight {
+    color: var(--color-secondary);
+    font-weight: bold;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Container dos itens selecionados */
+.selected-items-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px;
+    background-color: #0a0a1a;
+    border: 1px solid var(--color-border-dark);
+    border-radius: 8px;
+    min-height: 60px;
+    margin-bottom: 20px;
+}
+
+/* A "etiqueta" do serviço */
+.service-chip {
+    background: var(--color-medium-bg);
+    border: 1px solid var(--color-primary);
+    color: var(--color-light-text);
+    padding: 5px 12px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9em;
+    animation: fadeIn 0.3s ease;
+}
+
+/* Botão de deletar (X) */
+.btn-remove-item {
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+
+.btn-remove-item:hover {
+    background: #ff0000;
+    transform: scale(1.2);
+}
+
+.total-display {
+    color: var(--color-tertiary);
+    font-weight: bold;
+    margin-top: 10px;
+    display: block;
+    font-family: var(--font-heading);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Container dos itens selecionados */
+.selected-items-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px;
+    background-color: #0a0a1a;
+    border: 1px solid var(--color-border-dark);
+    border-radius: 8px;
+    min-height: 60px;
+    margin-bottom: 10px;
+}
+
+/* O "botão/chip" do serviço */
+.service-chip {
+    background: var(--color-medium-bg);
+    border: 1px solid var(--color-primary);
+    color: var(--color-light-text);
+    padding: 8px 15px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.9em;
+    animation: fadeIn 0.3s ease;
+    box-shadow: 0 0 5px rgba(0, 230, 118, 0.2);
+}
+
+/* Botão de remover (X) dentro do chip */
+.btn-remove-item {
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+.btn-remove-item:hover {
+    background: #ff0000;
+    transform: scale(1.2);
+}
+
+.total-display {
+    color: var(--color-tertiary);
+    font-weight: bold;
+    font-family: var(--font-heading);
+    display: block;
+    margin-bottom: 20px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+    </style>
+</head>
+<body>
+    
+    <!-- Modal de Sucesso -->
+<div id="success-modal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="success-icon">
+            <i class="fas fa-check-double"></i>
+        </div>
+        <h2>Pedido enviado com sucesso!</h2>
+        <p class="highlight">Aguarde confirmação via WhatsApp!</p>
+        <button onclick="closeSuccessModal()" class="btn btn-primary">FECHAR</button>
+    </div>
+</div>
+
+    <main>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <section id="hero" class="hero-section">
+    <!-- INICIO DAS LINHAS DE ENERGIA -->
+    <div class="energy-lines-container">
+        <!-- Linhas Horizontais -->
+        <div class="energy-line line-h el-1"></div>
+        <div class="energy-line line-h el-2"></div>
+        <div class="energy-line line-h el-3"></div>
+        <div class="energy-line line-h el-4"></div>
+        
+        <!-- Linhas Verticais -->
+        <div class="energy-line line-v el-5"></div>
+        <div class="energy-line line-v el-6"></div>
+        <div class="energy-line line-v el-7"></div>
+        <div class="energy-line line-v el-8"></div>
+    </div>
+    <!-- FIM DAS LINHAS DE ENERGIA -->
+
+    <div class="container">
+        <div class="hero-content fade-in-up">
+            <h1 class="glitch" data-text="ÍNDIO INFORMÁTICA">ÍNDIO INFORMÁTICA</h1>
+            <br>
+            <br>
+            <p class="elegant-cursive">de Belém do Pará para o mundo!</p>
+            <p class="elegant-cursive" style="font-size: 1.8em !important; margin-bottom: 50px !important;">Soluções completas em informática e segurança digital para você e sua empresa.</p>
+        </div>
+    </div>
+</section>
+
+        <section id="servicos" class="services-section">
+            <div class="container">
+                <h2 class="fade-in-up">Nossos Serviços</h2>
+                <div class="services-grid">
+                    <div class="service-card fade-in-bottom">
+                        <div class="card-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                        <h3>Aulas para Concursos</h3>
+                        <p>Potencialize habilidades necessárias para evoluir na sua preparação em concursos públicos. Estude com professores especializados que vão ajudar a alcançar o seu objetivo, carreiras e muito mais, Aulas particulares a domicílio R$50,00 Hora</p>
+                        <button class="btn-adicionar-pedido" data-service-name="Aulas para Concursos" data-service-price="50.00">Adicionar Pedido</button>
+                    </div>
+                    <div class="service-card fade-in-bottom delay-1">
+                        <div class="card-icon"><i class="fas fa-laptop-code"></i></div>
+                        <h3>Instalação de SO</h3>
+                        <p>Instalação e configuração de sistemas operacionais (Windows, Mac OS, Linux) + pacote de programas, com garantia de compatibilidade e estabilidade R$150,00</p>
+                        <button class="btn-adicionar-pedido" data-service-name="Instalação de SO" data-service-price="150.00" >Adicionar Pedido</button>
+                    </div>
+                    <div class="service-card fade-in-bottom delay-2">
+                        <div class="card-icon"><i class="fas fa-globe"></i></div>
+                        <h3>Criação de Sites</h3>
+                        <p>Desenvolvemos sites personalizados e responsivos, otimizados e com design atraente para sua empresa, a partir de R$1.000,00</p>
+                        <button class="btn-adicionar-pedido" data-service-name="Criação de Sites" data-service-price="1,000.00">Adicionar Pedido</button>
+                    </div>
+                    <div class="service-card fade-in-bottom delay-3">
+                        <div class="card-icon"><i class="fas fa-video"></i></div>
+                        <h3>Câmeras de Segurança</h3>
+                        <p>Projetamos e instalamos sistemas de vigilância avançados, com câmeras de alta resolução e acesso remoto para sua casa ou empresa mão de obra R$50,00 por unidade, material não inclusoe</p>
+                        <button class="btn-adicionar-pedido" data-service-name="Câmeras de Segurança" data-service-price="50.00">Adicionar Pedido</button>
+                    </div>
+                    <div class="service-card fade-in-bottom delay-4">
+                        <div class="card-icon"><i class="fas fa-tv"></i></div>
+                        <h3>Pacotes IPTV</h3>
+                        <p>Aproveite o melhor do entertainment digital com nossos pacotes de IPTV. Configuração rápida e acesso ilimitado a canais e conteúdos como Filmes, Séries, Documentários e muito mais!, mensalidade R$50,00</p>
+                        <button class="btn-adicionar-pedido" data-service-name="Pacotes IPTV" data-service-price="50.00">Adicionar Pedido</button>
+                    </div>
+                    <div class="service-card fade-in-bottom delay-5">
+                        <div class="card-icon"><i class="fas fa-database"></i></div>
+                        <h3>Recuperação de Dados</h3>
+                        <p>Perdeu arquivos importantes? Nossa equipe tenta recuperar dados de HDs, SSDs, pendrives e outras mídias com tecnologia avançada, a partir de R$50,00</p>
+                        <button class="btn-adicionar-pedido" data-service-name="Recuperação de Dados" data-service-price="50.00">Adicionar Pedido</button>
+                    </div>
+                    <div class="service-card fade-in-bottom">
+                        <div class="card-icon"><i class="fas fa-compact-disc"></i></div>
+                        <h3>VHS para DVD e MP4</h3>
+                        <p>Digitalizamos suas fitas VHS e Mini-DV, preservando memórias preciosas em formatos modernos como DVD e MP4, acessíveis em qualquer dispositivo R$89,90 por unidade</p>
+                    <button class="btn-adicionar-pedido" data-service-name="VHS para DVD e MP4" data-service-price="89.90">Adicionar Pedido</button>
+                    </div>
+                    <div class="service-card fade-in-bottom delay-1">
+                        <div class="card-icon"><i class="fas fa-toolbox"></i></div>
+                        <h3>Pacote Office e Antivírus</h3>
+                        <p>Instalamos e configuramos o pacote Office, antivírus e outros softwares essenciais para garantir a produtividade e a segurança do seu computador apartir de R$20,00</p>
+                        <button class="btn-adicionar-pedido" data-service-name="Pacote Office e Antivírus" data-service-price="20.00">Adicionar Pedido</button>
+                    </div>
+                    <div class="service-card fade-in-bottom delay-2">
+                        <div class="card-icon"><i class="fas fa-bolt"></i></div>
+                        <h3>Instalações Elétricas</h3>
+                        <p>Realizamos serviços de instalações elétricas residenciais, desde a substituição de tomadas e disjuntores até a montagem de novos circuitos apartir de R$50,00</p>
+                        <button class="btn-adicionar-pedido" data-service-name="Instalações Elétricas" data-service-price="50.00">Adicionar Pedido</button>
+                    </div>
+                    <div class="service-card fade-in-bottom delay-3">
+                        <div class="card-icon"><i class="fas fa-desktop"></i></div>
+                        <h3>Aluguel de Datashow para Eventos</h3>
+                        <p>Garanta apresentações profissionais com nosso aluguel de datashow de alta qualidade. Ideal para palestras, reuniões, festas e eventos. Consulte a disponibilidade e preços R$100,00 por 3 horas</p>
+                    <button class="btn-adicionar-pedido" data-service-name="Aluguel de Datashow para Eventos" data-service-price="100.00">Adicionar Pedido</button>
+                    </div>
+                    <div class="service-card fade-in-bottom delay-4">
+                        <div class="card-icon"><i class="fas fa-clapperboard"></i></div>
+                        <h3>Criação de Banners e Edição de Vídeos</h3>
+                        <p>Transforme suas ideias em Banners e vídeos impactantes para redes sociais, apresentações ou uso pessoal. Oferecemos serviços de edição e criação de conteúdo visual Preços sob consulta</p>
+                    <button class="btn-adicionar-pedido" data-service-name="Criação de Banners e Edição de Vídeos" data-service-price="Consultar preço">Adicionar Pedido</button>
+                    </div>
+                    <div class="service-card fade-in-bottom delay-5">
+                        <div class="card-icon"><i class="fas fa-file-video"></i></div>
+                        <h3>Filmagem de Eventos</h3>
+                        <p>Registre seus momentos mais importantes com qualidade digital HD. Cobrimos eventos, festas, palestras e casamentos. Entregamos o material editado e em alta resolução Preços sob consulta</p>
+                    <button class="btn-adicionar-pedido" data-service-name="Filmagem de Eventos" data-service-price="Consultar preço">Adicionar Pedido</button>
+                    </div>
+                    
+                    <div class="service-card fade-in-bottom">
+                        <div class="card-icon"><i class="fas fa-car"></i></div>
+                        <h3>Visita Técnica</h3>
+                        <p>Atendimento técnico especializado em sua residencia / empresa R$ Grátis</p>
+                    <button class="btn-adicionar-pedido" data-service-name="Visita Técnica" data-service-price="Gratis">Adicionar Pedido</button>
+                    </div>
+                    <div class="service-card fade-in-bottom delay-1">
+                        <div class="card-icon"><i class="fas fa-microchip"></i></div>
+                        <h3>Instalação de Hardware</h3>
+                        <p>Instalação de HDs, SSDs, Placas de video, Memoria RAM, Fontes ATX, Placas de Rede R$40,00</p>
+                        <button class="btn-adicionar-pedido" data-service-name="Instalação de Hardware" data-service-price="40.00">Adicionar Pedido</button>
+                    </div>
+                    <div class="service-card fade-in-bottom delay-2">
+                        <div class="card-icon"><i class="fas fa-gamepad"></i></div>
+                        <h3>Montagem de PC Gamer</h3>
+                        <p>Montagem profissional de PC gamer. Inclui atualização de BIOS se necessário e teste de performance R$300,00</p>
+                        <button class="btn-adicionar-pedido" data-service-name="Montagem de PC Gamer" data-service-price="300.00">Adicionar Pedido</button>
+                    </div>
+                    <div class="service-card fade-in-bottom delay-3">
+                        <div class="card-icon"><i class="fas fa-fan"></i></div>
+                        <h3>Limpeza Interna</h3>
+                        <p>Desmontagem, escovação da placa, troca de pasta termica da CPU, limpeza dos coolers e remontagem. Pode incluir desmontagem de GPU R$60,00</p>
+                        <button class="btn-adicionar-pedido" data-service-name="Limpeza Interna" data-service-price="60.00">Adicionar Pedido</button>
+                    </div>
+                    <div class="service-card fade-in-bottom delay-4">
+                        <div class="card-icon"><i class="fas fa-code-branch"></i></div>
+                        <h3>Atualização de Bios</h3>
+                        <p>Atualização de versão de BIOS da placa mãe R$80,00</p>
+                        <button class="btn-adicionar-pedido" data-service-name="Atualização de Bios" data-service-price="80.00">Adicionar Pedido</button>
+                    </div>
+                    <div class="service-card fade-in-bottom delay-5">
+                        <div class="card-icon"><i class="fas fa-laptop-medical"></i></div>
+                        <h3>Reparo e Troca de Carcaças</h3>
+                        <p>Troca de dobradiças, base e tampa de notebooks. Tambem oferecemos reparo com resina especializada R$100,00</p>
+                        <button class="btn-adicionar-pedido" data-service-name="Reparo e Troca de Carcaças" data-service-price="100.00">Adicionar Pedido</button>
+                    </div>
+                    <div class="service-card fade-in-bottom">
+                        <div class="card-icon"><i class="fas fa-screwdriver"></i></div>
+                        <h3>Troca de telas, Baterias e Teclados</h3>
+                        <p>Vendemos e instalamos telas, bateria e teclados para todos os modelos de notebook R$90,00</p>
+                        <button class="btn-adicionar-pedido" data-service-name="Troca de telas, Baterias e Teclados" data-service-price="90.00">Adicionar Pedido</button>
+                    </div>
+                    <div class="service-card fade-in-bottom delay-1">
+                        <div class="card-icon"><i class="fas fa-microchip"></i></div>
+                        <h3>Reparo de Placa Lógica</h3>
+                        <p>Substituição de capacitores, transistores, mosfets entre outros componentes a partir de R$80,00</p>
+                        <button class="btn-adicionar-pedido" data-service-name="Reparo de Placa Lógica" data-service-price="80.00">Adicionar Pedido</button>
+                    </div>
+                    <div class="service-card fade-in-bottom delay-2">
+                        <div class="card-icon"><i class="fas fa-sync-alt"></i></div>
+                        <h3>Limpeza de Sistemas e Instalação de Drivers</h3>
+                        <p>Limpeza de arquivos virtuais e obsoletos, configuração de rede. Instalação de drivers e controladores (vídeo, som, impressoras e outros) R$10,00 unidade</p>
+                        <button class="btn-adicionar-pedido" data-service-name="Limpeza de Sistemas e Instalação de Drivers" data-service-price="10.00">Adicionar Pedido</button>
+                    </div>
+                    <div class="service-card fade-in-bottom delay-3">
+                        <div class="card-icon"><i class="fas fa-memory"></i></div>
+                        <h3>Instalação de Memória ou Processador ou Placa Mãe</h3>
+                        <p>Substituição ou nova instalação dos componentes ou kit upgrade. R$120,00</p>
+                        <button class="btn-adicionar-pedido" data-service-name="Instalação de Memória ou Processador ou Placa Mãe" data-service-price="120.00">Adicionar Pedido</button>
+                    </div>
+                    <div class="service-card fade-in-bottom delay-4">
+                        <div class="card-icon"><i class="fas fa-shield-virus"></i></div>
+                        <h3>Verificação e Remoção de Vírus</h3>
+                        <p>Remoção manual e profunda de vírus, malwares e outros. R$80,00</p>
+                        <button class="btn-adicionar-pedido" data-service-name="Verificação e Remoção de Vírus" data-service-price="80.00">Adicionar Pedido</button>
+                    </div>
+                    <div class="service-card fade-in-bottom delay-5">
+                        <div class="card-icon"><i class="fas fa-wifi"></i></div>
+                        <h3>Rede (Configuração Sem Fio)</h3>
+                        <p>Configuração de Rede Sem Fio como configurações, roteadores ou repetidores R$ 85,00</p>
+                        <button class="btn-adicionar-pedido" data-service-name="Rede (Configuração Sem Fio)" data-service-price="85.00">Adicionar Pedido</button>
+                    </div>
+                    <div class="service-card fade-in-bottom">
+                        <div class="card-icon"><i class="fas fa-headset"></i></div>
+                        <h3>Atendimento Técnico Remoto (Via Software / Telefone)</h3>
+                        <p>Soluções remotas e virtuais de longa ou curta distância no conforto da sua casa, sem a presença de um tecnico no local R$ 75,00 (1h)</p>
+                        <button class="btn-adicionar-pedido" data-service-name="Atendimento Técnico Remoto (Via Software / Telefone)" data-service-price="75.00">Adicionar Pedido</button>
+                    </div>
+                    <div class="service-card fade-in-bottom delay-1">
+                        <div class="card-icon"><i class="fas fa-eraser"></i></div>
+                        <h3>Formatação sem backup</h3>
+                        <p>Formatação e instalação de sistemas sem salvar nem um arquivo pessoal, deletando tudo R$ 90,00</p>
+                        <button class="btn-adicionar-pedido" data-service-name="Formatação sem backup" data-service-price="90.00">Adicionar Pedido</button>
+                    </div>
+                    <div class="service-card fade-in-bottom delay-2">
+                        <div class="card-icon"><i class="fas fa-print"></i></div>
+                        <h3>Configuração de rede e impressoras</h3>
+                        <p>Tenha acesso a uma rede domestica em sua casa com uma comunicação entre seus computadores e impressoras R$150,00</p>
+                        <button class="btn-adicionar-pedido" data-service-name="Configuração de rede e impressoras" data-service-price="150.00">Adicionar Pedido</button>
+                    </div>
+                    <div class="service-card fade-in-bottom delay-3">
+                        <div class="card-icon"><i class="fas fa-plug"></i></div>
+                        <h3>Manutenção com troca de fonte de alimentação</h3>
+                        <p>Serviço de remoção e troca para reposição de fonte de alimentação do seu computador no caso dos desktops R$50,00</p>
+                        <button class="btn-adicionar-pedido" data-service-name="Manutenção com troca de fonte de alimentação" data-service-price="50.00">Adicionar Pedido</button>
+                    </div>
+                    <div class="service-card fade-in-bottom delay-4">
+                        <div class="card-icon"><i class="fas fa-camera-retro"></i></div>
+                        <h3>Restauração de Fotos</h3>
+                        <p>Tenha suas fotos antigas ou deterioradas, renovadas e restauradas a partir de R$50,00</p>
+                        <button class="btn-adicionar-pedido" data-service-name="Restauração de Fotos" data-service-price="50.00">Adicionar Pedido</button>
+                    </div>
+                    <div class="service-card fade-in-bottom delay-5">
+                        <div class="card-icon"><i class="fas fa-volume-up"></i></div>
+                        <h3>Montagem e instalação de equipamentos de som via pc</h3>
+                        <p>Tenha o som do seu computador amplificado atrtavés de uma instalação em formato R+L ou Homefit modelo cinema em casa R$100,00</p>
+                        <button class="btn-adicionar-pedido" data-service-name="Montagem e instalação de equipamentos de som via pc" data-service-price="100.00">Adicionar Pedido</button>
+                    </div>
+                    <div class="service-card fade-in-bottom">
+                        <div class="card-icon"><i class="fas fa-solar-panel"></i></div>
+                        <h3>Instalações de placa solar</h3>
+                        <p>Tenha um sistema de placa solar independente em sua casa, totalmente funcional e bem planejado com diversos modelos de instalações a partir de R$5.000,00 mão de obra.</p>
+                    <button class="btn-adicionar-pedido" data-service-name="Instalações de placa solar" data-service-price="5,000.00">Adicionar Pedido</button>
+                    </div>
+                    <div class="service-card fade-in-bottom delay-1">
+                        <div class="card-icon"><i class="fas fa-satellite-dish"></i></div>
+                        <h3>Criação e instalações de projetos rurais</h3>
+                        <p>Tenha internet, telefones fixos rurais ou sinal 4G/5G em lugares remotos como ilhas, sitios, fazendas e outros, com ótimas instalações e configurações diversas. a partir de R$500,00 mão de obra</p>
+                        <button class="btn-adicionar-pedido" data-service-name="Criação e instalações de projetos rurais" data-service-price="500.00">Adicionar Pedido</button>
+                    </div>
+
+                    <div class="services-grid">
+                    <div class="service-card fade-in-up">
+                    <div class="card-icon"><i class="fab fa-bluetooth-b"></i></div>
+                    <h3>Internet Via Bluetooth</h3>
+                    <p>Tenha acesso à internet de seu celular através de uma conexão Bluetooth em seu computador, ou via cabo de dados, ou Wi-Fi do celular R$ 50,00</p>
+                    <button class="btn-adicionar-pedido" data-service-name="Internet Via Bluetooth" data-service-price="50.00">Adicionar Pedido</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="small-text-section">
+            <div class="container">
+                <div class="small-text-box fade-in-bottom">
+                    <p>Atendemos Remotamente em todo o Brasil, a domicílo na grande Belém e em outros municípios do Pará.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="visitors-carousel" class="visitors-section">
+            <div class="container">
+                <h2 class="fade-in-up">Visitantes Diários</h2>
+                <div class="carousel-container">
+                    <div class="carousel-track">
+                        <div class="carousel-card">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjrw8jWlu6vkYMX8wwrRTKforEPPoOs2JJxrZeHRjwnEIk4O-z" alt="Usuário 1">
+                            <h4>Maria Lucena</h4>
+                            <p>Interessada em Aulas para Concursos</p>
+                        </div>
+                        <div class="carousel-card">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTefuZjob80Pb5g3CGb8d6GvY6zM8Udg8W8nA&s" alt="Usuário 2">
+                            <h4>João Santos</h4>
+                            <p>Consultando sobre Criação de Sites</p>
+                        </div>
+                        <div class="carousel-card">
+                            <img src="https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQYeWgJy37dvV_2tFLahLH2ZKhhowWGIPhB9Sz3-cLUFDi1yslX" alt="Usuário 3">
+                            <h4>Ana Costa</h4>
+                            <p>Buscando Pacotes de IPTV</p>
+                        </div>
+                        <div class="carousel-card">
+                            <img src="https://m.media-amazon.com/images/S/amzn-author-media-prod/1cqhouislpqbamft3208n2kuhk._SX300_CR0%2C0%2C300%2C300_.jpg" alt="Usuário 4">
+                            <h4>Pedro Alves</h4>
+                            <p>Orçamento para Câmeras de Segurança</p>
+                        </div>
+                        <div class="carousel-card">
+                            <img src="https://www.cartacapital.com.br/wp-content/uploads/2022/12/Pessoa-indigena-foto-ebc-1024x614.jpg" alt="Usuário 5">
+                            <h4>Sofia Lima</h4>
+                            <p>Problema com Instalação de SO</p>
+                        </div>
+                        <div class="carousel-card">
+                            <img src="https://s2.glbimg.com/kXGRWDXEXAvSOR0bCgJU9A6lbh0=/620x800/top/e.glbimg.com/og/ed/f/original/2022/04/03/image_WjvbvEZ.png" alt="Usuário 1">
+                            <h4>Maria Oliveira</h4>
+                            <p>Interessada em Aulas para Concursos</p>
+                        </div>
+                        <div class="carousel-card">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjrw8jWlu6vkYMX8wwrRTKforEPPoOs2JJxrZeHRjwnEIk4O-z" alt="Usuário 1">
+                            <h4>Maria Lucena</h4>
+                            <p>Interessada em Aulas para Concursos</p>
+                        </div>
+                        <div class="carousel-card">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTefuZjob80Pb5g3CGb8d6GvY6zM8Udg8W8nA&s" alt="Usuário 2">
+                            <h4>João Santos</h4>
+                            <p>Consultando sobre Criação de Sites</p>
+                        </div>
+                        <div class="carousel-card">
+                            <img src="https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQYeWgJy37dvV_2tFLahLH2ZKhhowWGIPhB9Sz3-cLUFDi1yslX" alt="Usuário 3">
+                            <h4>Ana Costa</h4>
+                            <p>Buscando Pacotes de IPTV</p>
+                        </div>
+                        <div class="carousel-card">
+                            <img src="https://m.media-amazon.com/images/S/amzn-author-media-prod/1cqhouislpqbamft3208n2kuhk._SX300_CR0%2C0%2C300%2C300_.jpg" alt="Usuário 4">
+                            <h4>Pedro Alves</h4>
+                            <p>Orçamento para Câmeras de Segurança</p>
+                        </div>
+                        <div class="carousel-card">
+                            <img src="https://www.cartacapital.com.br/wp-content/uploads/2022/12/Pessoa-indigena-foto-ebc-1024x614.jpg" alt="Usuário 5">
+                            <h4>Sofia Lima</h4>
+                            <p>Problema com Instalação de SO</p>
+                        </div>
+                        <div class="carousel-card">
+                            <img src="https://s2.glbimg.com/kXGRWDXEXAvSOR0bCgJU9A6lbh0=/620x800/top/e.glbimg.com/og/ed/f/original/2022/04/03/image_WjvbvEZ.png" alt="Usuário 1">
+                            <h4>Maria Oliveira</h4>
+                            <p>Interessada em Aulas para Concursos</p>
+                        </div>
+                        </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sobre" class="about-section">
+            <div class="container">
+                <h2 class="fade-in-up">Sobre Nós</h2>
+                <div class="about-content fade-in-bottom">
+                    <p>Índio Informática, nasceu da paixão pela tecnologia e do compromisso em oferecer soluções inovadoras e acessíveis. Atendendo na grande Belém, no Pará, nossa equipe é formada por profissionais qualificados e dedicados a entregar excelência em cada serviço.</p>
+                    <p>Nosso objetivo é desmistificar a tecnologia, tornando-a mais prática e segura para todos. Acreditamos que um bom suporte técnico e soluções personalizadas são a chave para uma experiência digital sem preocupações.</p>
+                    <p>Desde a formatação de um computador até a instalação de sistemas de segurança complexos, estamos prontos para ser seu parceiro tecnológico completo. Sua satisfação é a nossa prioridade!</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="apoiadores" class="apoiadores-section">
+            <div class="container">
+                <h2 class="fade-in-up">Apoiadores deste Site</h2>
+                <div class="apoiadores-grid">
+                    <div class="apoiador-item fade-in-left">
+                        <img src="https://digitallevolution.com.br/api/uploads/681bb1c75340e-site-para-loja-virtual.jpg" alt="Curso Nefro Advanced" class="apoiador-img">
+                        <div class="apoiador-text">
+                            <h3>ACHADOS DO INDIO</h3>
+                            <p class="subtitle">Loja Virtual diversos Cursos e Produtos!</p>
+                            <a href="https://achadosdoindiooficial.netlify.app/" target="_blank">CONHECER A LOJA</a>
+                        </div>
+                    </div>
+                    <div class="apoiador-item fade-in-right">
+                        <img src="https://yt3.googleusercontent.com/S0Y1DkXoPIJsmtQpJROdz3VcJWgkjmHrCednbONAmsxF9yo2eB3VefLrExgnOOmJHpe6Dm90bg=s160-c-k-c0x00ffffff-no-rj" alt="Os Videos mais engraçados do Mundo" class="apoiador-img">
+                        <div class="apoiador-text">
+                            <h3>Canal Alegria e Risadas</h3>
+                            <p class="subtitle">Divertindo o mundo com risadas</p>
+                            <a href="https://youtube.com/playlist?list=PLtfmMRAOHj0SevRUPIem2XrjwufVUC0v-&si=JTsBW79qa5kw2uNw" target="_blank">CONHECER CANAL</a>
+                        </div>
+                    </div>
+                    <div class="apoiador-item fade-in-left delay-1">
+                        <img src="https://yt3.googleusercontent.com/PPfiLiX0lWkRVu7yb-KPqwgx_V1NQv-DbKGTrlDzNY2ThE4wT-rcv5EXzK4_qVftKEfwXXfkGbc=s160-c-k-c0x00ffffff-no-rj" alt="Rock Library Belém Pará Brasil" class="apoiador-img">
+                        <div class="apoiador-text">
+                            <h3>Rock Library Belém Pará Brasil</h3>
+                            <p class="subtitle">rock de verdade é só aqui!!!</p>
+                            <a href="https://www.youtube.com/@bibliotecadorockbelempa" target="_blank">CONHECER CANAL</a>
+                        </div>
+                    </div>
+                    <div class="apoiador-item fade-in-right delay-1">
+                        <img src="https://yt3.googleusercontent.com/MxhVNEGXokmrHcxzt9a9Xdgt3Q2wKFncl6QBlSX6EZpsRSRWB5NI3ztOmUL0fLjdjTH5xdlr=s160-c-k-c0x00ffffff-no-rj" alt="Os Videos mais engraçados do Mundo" class="apoiador-img">
+                        <div class="apoiador-text">
+                            <h3>Nostalgia Digital com Índio Santos</h3>
+                            <p class="subtitle">Vamos passear pelos anos dourados comigo?</p>
+                            <a href="https://www.youtube.com/@NostalgiaDigitalIndioSantos" target="_blank">CONHECER CANAL</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="whatsapp-groups" class="apoiadores-section">
+            <div class="container">
+                <h2 class="fade-in-up">Nossos Parceiros WEB</h2>
+                
+                <div class="apoiadores-grid">
+                    <div class="apoiador-item fade-in-left">
+                        <img src="https://yt3.googleusercontent.com/bC2_4ZLXKCaiMalgEawbrfGHWz-AbapnlW1y6Zr3i-dPjwldJ6Ld2I_QkNuG3241CHh-Gd1JNdA=s160-c-k-c0x00ffffff-no-rj" alt="PAULO ROCK" class="apoiador-img">
+                        <div class="apoiador-text">
+                            <h3>PAULO ROCK VÓS & VIOLÃO</h3>
+                            <p class="subtitle">Nacionais Românticas desde 2026 Belém - PA</p>
+                            <a href="https://paulorocknacionaisromanticas.netlify.app/" target="_blank">CONHECER O SITE</a>
+                        </div>
+                    </div>
+                    <div class="apoiador-item fade-in-right">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgCJde5sRa6gLGF27IrMJvtm7SSaIxxZ1ZmkENdoxgZrD9BIIEEssURsJJyoXb_Z2DUHYs5xU79ZBzSW1Z8ZPwammDEB_xFj1K2VUEHVK_d3f0_O-Qmcrq8CLPuyXrpy6tfXTgqo-1j/s320/PICT0039.jpg" alt="ESCOLA PIRULITO BABY" class="apoiador-img">
+                        <div class="apoiador-text">
+                            <h3>ESCOLA PIRULITO BABY</h3>
+                            <p class="subtitle">A emoção das crianças alfabetizadas!</p>
+                            <a href="https://escolapirulitobaby.netlify.app/" target="_blank">CONHECER ESCOLA</a>
+                        </div>
+                    </div>
+                    <div class="apoiador-item fade-in-right delay-1">
+                        <img src="https://descubracastelo.com.br/wp-content/uploads/2018/11/ss.jpg" alt="GORDICES DA LÚ" class="apoiador-img">
+                        <div class="apoiador-text">
+                            <h3>TURISMO PAI'DÉGUA</h3>
+                            <p class="subtitle">Conheça todos os lugares mais bonitos do pará</p>
+                            <a href="https://turismonopara.netlify.app/" target="_blank">CONHECER O SITE</a>
+                        </div>
+                    </div>
+                    <div class="apoiador-item fade-in-right delay-1">
+                        <img src="https://yvoncostabelem.netlify.app/Yvon%20Costa.webp" alt="YVON COSTA BELÉM PA" class="apoiador-img">
+                        <div class="apoiador-text">
+                            <h3>YVON COSTA BELÉM PA</h3>
+                            <p class="subtitle">Um espaço de fé, estudo e caridade, guiado pelos ensinamentos espíritas.</p>
+                            <a href="https://yvoncostabelem.netlify.app/" target="_blank">CONHECER O SITE</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contato" class="contact-section">
+            <div class="container">
+                <h2 class="fade-in-up">Fale Conosco</h2>
+                <p class="contact-intro fade-in-up">clique nos botões e solicite seu pedido preenchendo as informações abaixo:</p>
+                <div class="contact-grid">
+                    <form id="contact-form" class="contact-form fade-in-right">
+                        <h3>Solicitar Serviço</h3>
+                        <div class="form-group">
+                            <label for="nome">Nome:</label>
+                            <input type="text" id="nome" name="nome" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="whatsapp-number">WhatsApp:</label>
+                            <input type="text" id="whatsapp-number" name="whatsapp-number" placeholder="(XX) XXXXX-XXXX" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Serviços Selecionados:</label>
+                            <div id="selected-items-list" class="selected-items-container">
+                            </div>
+                            <span id="total-display" class="total-display">Total Estimado: R$ 0,00</span>
+                            <textarea id="mensagem" name="mensagem" style="display:none;" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="btn-submit-email">Enviar Pedido</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <audio id="radio-audio" preload="auto" loop>
+        <source src="radio.mp3" type="audio/mpeg">
+        Seu navegador não suporta o elemento de áudio.
+    </audio>
+
+    <script>
+    // 1. FUNÇÕES GLOBAIS
+    function closeSuccessModal() {
+        const modal = document.getElementById('success-modal');
+        if (modal) modal.style.display = 'none';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const heroSection = document.getElementById('hero');
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        const contactForm = document.getElementById('contact-form');
+        const btnSubmit = document.getElementById('btn-submit-email');
+        const radioAudio = document.getElementById('radio-audio');
+        const audioControlButton = document.getElementById('audio-control-button');
+        const addOrderButtons = document.querySelectorAll('.btn-adicionar-pedido');
+        const messageField = document.getElementById('mensagem');
+        const itemsContainer = document.getElementById('selected-items-list');
+        const totalDisplay = document.getElementById('total-display');
+        
+        // Variáveis para o Carrinho
+        let selectedServices = [];
+        let totalEstimate = 0;
+
+        // --- Efeito de Raio ---
+        function initLightningEffect() {
+            if (!heroSection) return;
+            function triggerLightning() {
+                const nextTime = Math.random() * (10000 - 5000) + 5000;
+                heroSection.classList.add('thunder-active');
+                setTimeout(() => {
+                    heroSection.classList.remove('thunder-active');
+                    setTimeout(triggerLightning, nextTime);
+                }, 500);
+            }
+            setTimeout(triggerLightning, 3000);
+        }
+        initLightningEffect();
+
+        // --- Menu Mobile ---
+        if (menuToggle && navMenu) {
+            menuToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+        }
+
+        // --- Controle de Áudio ---
+        let audioPlayed = false;
+        function tryPlayAudio() {
+            if (radioAudio && !audioPlayed) {
+                radioAudio.play().then(() => {
+                    audioPlayed = true;
+                    if(audioControlButton) {
+                        audioControlButton.classList.add('playing');
+                        audioControlButton.querySelector('i').className = 'fas fa-pause';
+                    }
+                }).catch(() => {});
+            }
+        }
+        if (audioControlButton) {
+            audioControlButton.addEventListener('click', () => {
+                if (radioAudio.paused) {
+                    radioAudio.play();
+                    audioControlButton.classList.add('playing');
+                    audioControlButton.querySelector('i').className = 'fas fa-pause';
+                } else {
+                    radioAudio.pause();
+                    audioControlButton.classList.remove('playing');
+                    audioControlButton.querySelector('i').className = 'fas fa-play';
+                }
+            });
+        }
+        window.addEventListener('scroll', tryPlayAudio, { once: true });
+        document.body.addEventListener('click', tryPlayAudio, { once: true });
+
+        // --- LÓGICA DO CARRINHO (REVISADA) ---
+
+        // Atualiza o campo de texto real que o EmailJS envia
+        function updateHiddenTextarea() {
+            if (selectedServices.length === 0) {
+                messageField.value = "";
+                return;
+            }
+            let text = "LISTA DE PEDIDOS:\n";
+            selectedServices.forEach(item => {
+                const priceLabel = item.price > 0 ? `R$ ${item.price.toFixed(2)}` : "Consulta";
+                text += `- ${item.name}: ${priceLabel}\n`;
+            });
+            text += `\nTOTAL ESTIMADO: R$ ${totalEstimate.toFixed(2)}`;
+            messageField.value = text;
+        }
+
+        // Renderiza os chips visualmente
+        function renderChips() {
+            itemsContainer.innerHTML = ''; 
+            
+            if (selectedServices.length === 0) {
+                itemsContainer.innerHTML = '<span style="color: #666; font-style: italic;">Nenhum item adicionado...</span>';
+                totalDisplay.textContent = `Total Estimado: R$ 0,00`;
+                return;
+            }
+
+            selectedServices.forEach((item, index) => {
+                const chip = document.createElement('div');
+                chip.className = 'service-chip';
+                const priceLabel = item.price > 0 ? `R$ ${item.price.toFixed(2)}` : "Cons.";
+                
+                chip.innerHTML = `
+                    <span>${item.name} (${priceLabel})</span>
+                    <button type="button" class="btn-remove-item" data-index="${index}">X</button>
+                `;
+                itemsContainer.appendChild(chip);
+            });
+
+            totalDisplay.textContent = `Total Estimado: R$ ${totalEstimate.toFixed(2)}`;
+            updateHiddenTextarea();
+        }
+
+        // Evento para remover item (usando delegação de evento)
+        itemsContainer.addEventListener('click', (e) => {
+            if (e.target.classList.contains('btn-remove-item')) {
+                const index = e.target.getAttribute('data-index');
+                const itemRemoved = selectedServices.splice(index, 1)[0];
+                totalEstimate -= itemRemoved.price;
+                
+                // Reativar botão original
+                addOrderButtons.forEach(btn => {
+                    if (btn.getAttribute('data-service-name') === itemRemoved.name) {
+                        btn.textContent = 'Adicionar Pedido';
+                        btn.classList.remove('service-added');
+                    }
+                });
+
+                renderChips();
+            }
+        });
+
+        // ÚNICO EVENTO para adicionar serviço
+        addOrderButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Evita duplicar se o botão já estiver como "Adicionado"
+                if (button.classList.contains('service-added')) return;
+
+                const name = button.getAttribute('data-service-name');
+                const priceAttr = button.getAttribute('data-service-price');
+                
+                // Limpa a string de preço (remove vírgulas de milhar)
+                const cleanPrice = priceAttr.replace(',', '');
+                const price = isNaN(parseFloat(cleanPrice)) ? 0 : parseFloat(cleanPrice);
+
+                selectedServices.push({ name, price });
+                totalEstimate += price;
+
+                button.textContent = 'Adicionado';
+                button.classList.add('service-added');
+                
+                renderChips();
+            });
+        });
+
+        // --- Envio do Formulário (EmailJS) ---
+        if (contactForm) {
+            contactForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const nome = document.getElementById('nome').value;
+                const whatsapp = document.getElementById('whatsapp-number').value;
+                const mensagemCompleta = messageField.value;
+
+                if (selectedServices.length === 0) {
+                    alert("Por favor, adicione pelo menos um serviço antes de enviar.");
+                    return;
+                }
+
+                btnSubmit.disabled = true;
+                btnSubmit.textContent = "PROCESSANDO...";
+
+                emailjs.send("service_mcqckc6", "template_82c181k", {
+                    mensagem: `NOVO PEDIDO RECEBIDO:\n\nCLIENTE: ${nome}\nWHATSAPP: ${whatsapp}\n\n${mensagemCompleta}`
+                })
+                .then(() => {
+                    document.getElementById('success-modal').style.display = 'flex';
+                    
+                    // Resetar Carrinho e Formulário
+                    contactForm.reset();
+                    selectedServices = [];
+                    totalEstimate = 0;
+                    btnSubmit.disabled = false;
+                    btnSubmit.textContent = "Enviar Pedido";
+                    
+                    renderChips();
+                    addOrderButtons.forEach(b => {
+                        b.textContent = 'Adicionar Pedido';
+                        b.classList.remove('service-added');
+                    });
+                }, (err) => {
+                    alert("Erro ao enviar. Tente novamente.");
+                    btnSubmit.disabled = false;
+                    btnSubmit.textContent = "Enviar Pedido";
+                });
+            });
+        }
+
+        // --- Animações de Scroll ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translate(0,0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in-up, .fade-in-bottom, .fade-in-left, .fade-in-right').forEach(el => {
+            observer.observe(el);
+        });
+    });
+</script>
+</body>
+</html>
